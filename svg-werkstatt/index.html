@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bild in SVG umwandeln – kostenlos & ohne Upload | Form2F SVG-Werkstatt</title>
+<meta name="description" content="JPG oder PNG kostenlos in ein sauberes SVG umwandeln: Hintergrund entfernen, Kanten glätten, Punkte reduzieren. Für Plotter, Laser, 3D-Druck und Cricut – alles direkt im Browser, ohne Anmeldung und ohne Upload.">
+<link rel="canonical" href="https://form2f.github.io/Form2F/svg-werkstatt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Form2F SVG-Werkstatt – Bild in SVG umwandeln">
+<meta property="og:description" content="Kostenlos JPG/PNG in ein sauberes SVG für Plotter, Laser und 3D-Druck umwandeln – direkt im Browser.">
+<meta property="og:url" content="https://form2f.github.io/Form2F/svg-werkstatt/">
+<meta property="og:image" content="https://form2f.github.io/Form2F/svg-werkstatt/og.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Form2F SVG-Werkstatt","url":"https://form2f.github.io/Form2F/svg-werkstatt/","applicationCategory":"DesignApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Bilder (JPG, PNG) kostenlos in saubere SVG-Dateien umwandeln – für Plotter, Laser, 3D-Druck und Cricut.","creator":{"@type":"Organization","name":"Form2F","url":"https://makerworld.com/@Form2F"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Werkstatt, direkt, freundlich – wie ein gutes Werkzeug am Druckerplatz.
+   IDEA: die Werkbank – links das Bild, rechts das fertige SVG, live. Für jeden: Plotter, Laser, 3D-Druck.
+   PICTURE: das saubere SVG groß in Violett auf hellem Raster, rechts neben dem Original.
+   COLOUR and TYPE: Form2F-Look fest dunkel: Steingrau mit violettem Schein, Gold-Titel in Anton, Silber; Fira Sans.
+   LAYOUT: Kopfzeile, Werkbank (Original | Chip), darunter Regler + Ergebnis; unter 760px gestapelt. */
+:root{color-scheme:dark;--bg:#231d2b;--card:#2c2436;--card2:#352c41;--line:#4a3d58;--ink:#ece6ee;--silber:#ddd4de;--mute:#b3a7bb;--vio:#8f53b4;--vio2:#cc87e1;--gold:#c8a472;--ok:#5cc28a;--warn:#e0b04a;--bad:#ef6f62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 70% 55% at 50% 30%,#3b2a4d 0%,var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px max(4vw,16px) 6px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+header{padding-top:30px}header h1{font:400 clamp(34px,6vw,58px)/1 Anton,"Fira Sans",sans-serif;color:var(--gold);letter-spacing:.5px}header h1 span{display:block;font:800 clamp(17px,2.2vw,22px)/1.3 "Fira Sans",sans-serif;color:var(--silber);letter-spacing:0;margin-top:6px}
+header p{margin:0;color:var(--mute);max-width:52ch}
+</style>
+<header>
+  <h1>SVG-Werkstatt <span>Bild in SVG umwandeln – von Form2F</span></h1>
+  <p>Kostenlos, ohne Anmeldung, direkt im Browser: Hintergrund weg, Kanten glatt, wenige Punkte – fertig für Plotter, Laser, 3D-Druck und Cricut.</p>
+</header>
+
+<style>
+.bench{max-width:1240px;margin:auto;padding:12px max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 30px #0005}
+.panel h2{font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--silber)}.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--vio);color:#fff;font:400 18px/1 Anton,sans-serif;margin-right:10px;flex:none}.panel h2>span:first-child{display:flex;align-items:center}
+.panel h2 small{font-weight:400;font-size:13px;color:var(--mute)}
+.drop{position:relative;border:2px dashed var(--line);border-radius:14px;min-height:260px;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:#1d1824;transition:border-color .2s}
+.drop.over{border-color:var(--vio2)}
+.drop canvas{max-width:100%;max-height:340px;display:block}
+.drop .hint{position:absolute;inset:auto 0 0 0;padding:8px;text-align:center;font-size:13px;color:var(--mute);background:linear-gradient(transparent,#1d1824ee)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#3a3047;color:var(--ink);cursor:pointer;font-weight:600}.btn:hover{border-color:var(--vio2)}
+.btn.main{background:var(--vio);border-color:var(--vio);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#231d2b}
+.btn:disabled{opacity:.5;cursor:default}
+.chipbox{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:center}
+.res{width:100%;height:clamp(260px,40vw,430px);border-radius:14px;border:1px solid var(--line);background-color:#fff;background-image:linear-gradient(45deg,#eee9f0 25%,transparent 25%,transparent 75%,#eee9f0 75%),linear-gradient(45deg,#eee9f0 25%,transparent 25%,transparent 75%,#eee9f0 75%);border-color:var(--vio);background-size:22px 22px;background-position:0 0,11px 11px;display:grid;place-items:center;padding:16px}.res svg{width:100%;height:100%}
+.stats{display:grid;gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#2318290f}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--gold)}
+.stat span{font-size:13px;color:var(--mute)}
+.lamp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--ok)}
+.sample{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.bench{grid-template-columns:1fr}.chipbox{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:17px;overflow-wrap:anywhere}}
+</style>
+<main class="bench">
+  <section class="panel" aria-labelledby="h-orig">
+    <h2 id="h-orig"><span><i class="num">1</i>Dein Bild</span> <small>JPG, PNG oder SVG</small></h2>
+    <label class="drop" id="drop" for="file">
+      <canvas id="orig" width="10" height="10" aria-label="Originalbild"></canvas>
+      <span class="hint">Klicken, Datei hierher ziehen oder Bild einfügen (Strg+V)</span>
+    </label>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+    <div class="row">
+      <button class="btn" id="showMask" aria-pressed="false">Erkannte Fläche zeigen</button>
+      <button class="btn" id="reset">Regler zurücksetzen</button>
+    </div>
+    <p class="sample" id="sampleNote">Beispiel: Form2F-Stierkopf – lade dein eigenes Bild hoch.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-chip">
+    <h2 id="h-chip"><span><i class="num">2</i>Dein SVG</span> <small id="mmInfo"></small></h2>
+    <div class="chipbox">
+      <div class="res" id="chip" role="img" aria-label="Vorschau des fertigen SVG"></div>
+      <div class="stats">
+        <div class="stat"><span><i class="lamp" id="lamp"></i>Punkte</span><b id="sPts">–</b><span id="sPtsTxt"></span></div>
+        <div class="stat"><span>Teile</span><b id="sParts">–</b><span>einzelne Flächen</span></div>
+        <div class="stat"><span>Format</span><b id="sFit">–</b><span id="sDim">Breite × Höhe</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.tools{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 12px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.sl label output{font-weight:400;color:var(--mute);white-space:nowrap}
+.sl input[type=range]{width:100%;height:44px;accent-color:var(--vio)}
+.sl p{margin:-6px 0 0;font-size:13px;color:var(--mute)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--vio)}
+.out .name{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1d1824;color:var(--ink);font-size:16px}
+.msg{min-height:1.5em;font-size:14px;margin:8px 0 0}
+.steps{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.tools{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}}
+</style>
+<section class="tools">
+  <div class="panel">
+    <h2><span><i class="num">3</i>Feinschliff</span></h2>
+    <div class="sliders">
+      <div class="sl"><label for="thr">Schwelle <output id="oThr"></output></label><input type="range" id="thr" min="1" max="254" value="128"><p>Was zum Motiv gehört – automatisch vorgewählt.</p></div>
+      <div class="sl"><label for="smooth">Kanten glätten <output id="oSmooth"></output></label><input type="range" id="smooth" min="0" max="6" value="2"><p>Mehr = rundere Kanten, weniger Zacken.</p></div>
+      <div class="sl"><label for="simp">Vereinfachen <output id="oSimp"></output></label><input type="range" id="simp" min="1" max="30" value="8"><p>Mehr = weniger Punkte, schnelleres Rendern.</p></div>
+      <div class="sl"><label for="crumb">Krümel entfernen <output id="oCrumb"></output></label><input type="range" id="crumb" min="0" max="40" value="8"><p>Löscht kleine Punkte und füllt winzige Löcher.</p></div>
+      <div class="sl"><label for="bold">Striche verstärken <output id="oBold"></output></label><input type="range" id="bold" min="-3" max="4" value="0"><p>Plus macht dünne Linien druckbar dicker.</p></div>
+    </div>
+    <div class="toggles">
+      <label class="tog"><input type="checkbox" id="inv"> Motiv umkehren</label>
+      <label class="tog"><input type="checkbox" id="autoInv" checked> Hintergrund automatisch erkennen</label>
+    </div>
+  </div>
+  <div class="panel out">
+    <h2><span><i class="num">4</i>SVG speichern</span></h2>
+    <label for="name" style="font-size:14px;color:var(--mute)">Dateiname</label>
+    <input class="name" id="name" value="mein-motiv">
+    <label for="mmw" style="font-size:14px;color:var(--mute);display:block;margin-top:10px">Größe der längeren Seite in mm</label>
+    <input class="name" id="mmw" type="number" min="5" max="2000" step="1" value="100" inputmode="numeric">
+    <div class="row">
+      <button class="btn gold" id="dl">SVG herunterladen</button>
+      <button class="btn" id="copy">SVG-Code kopieren</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <ul class="steps">
+      <li><b>Plotter / Cricut:</b> SVG in Design Space oder Silhouette Studio hochladen.</li>
+      <li><b>Laser:</b> in LightBurn oder LaserGRBL importieren.</li>
+      <li><b>3D-Druck:</b> in Bambu Studio, Fusion 360 oder einen MakerWorld-Customizer laden.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+footer{max-width:1240px;margin:auto;padding:10px max(4vw,16px) 36px;font-size:13px;color:var(--mute)}
+</style>
+<style>
+.info{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info h2{font-size:20px;margin-bottom:6px;color:var(--gold)}.info p{margin:0;color:var(--mute);font-size:15px}
+.info a,footer a{color:var(--vio2)}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+</style>
+<section class="info" aria-label="Infos">
+  <div><h2>Wie funktioniert das?</h2><p>Die Werkstatt erkennt das Motiv, zeichnet saubere Umrisse nach und speichert sie als Vektorgrafik. Dein Bild bleibt auf deinem Gerät – es wird nichts hochgeladen.</p></div>
+  <div><h2>Welche Bilder klappen gut?</h2><p>Schwarz-weiße Logos, Silhouetten, Cliparts und Strichzeichnungen mit klaren Kanten. Fotos werden zum Schattenriss. Nutze nur Bilder, die du verwenden darfst.</p></div>
+  <div><h2>Warum wenige Punkte?</h2><p>Jeder Punkt kostet Rechenzeit. Mit wenigen Punkten laden Plotter, Laser-Software und Online-Customizer wie auf MakerWorld dein SVG schnell und ohne Abbruch.</p></div>
+</section>
+<footer>Ein kostenloses Werkzeug von <a href="https://makerworld.com/@Form2F">Form2F</a> – 3D-Druck-Modelle auf MakerWorld · <a href="https://linktr.ee/Form2F">Alle Kanäle</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={img:null,gray:null,alpha:null,W:0,H:0,useAlpha:false,loops:[],svg:'',name:'mein-motiv',mask:null,showMask:false};
+const DEF={thr:null,smooth:2,simp:8,crumb:8,bold:0};
+const MAXPX=640;
+let dlNs=null;
+
+// ---------- Bild laden ----------
+function loadBlob(blob,name){
+  const url=URL.createObjectURL(blob);const im=new Image();
+  im.onload=()=>{S.img=im;S.name=(name||'mein-motiv').replace(/\.[^.]+$/,'').replace(/[^\w\-äöüÄÖÜß ]+/g,'').trim()||'mein-motiv';$('name').value=S.name;prep();URL.revokeObjectURL(url);};
+  im.onerror=()=>{say('Dieses Bild konnte nicht gelesen werden.','bad');URL.revokeObjectURL(url);};
+  im.src=url;
+}
+function prep(){
+  const im=S.img;let w=im.naturalWidth||im.width||600,h=im.naturalHeight||im.height||600;
+  const k=Math.min(1,MAXPX/Math.max(w,h))*(Math.max(w,h)<300?2:1);w=Math.round(w*k);h=Math.round(h*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);
+  const d=g.getImageData(0,0,w,h).data;const gray=new Float32Array(w*h),al=new Float32Array(w*h);
+  let tr=0,bc=0;
+  for(let i=0;i<w*h;i++){const a=d[i*4+3]/255;al[i]=a;gray[i]=(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2])*a+255*(1-a);}
+  for(let x=0;x<w;x++){for(const y of[0,h-1]){bc++;if(al[y*w+x]<.5)tr++;}}
+  for(let y=0;y<h;y++){for(const x of[0,w-1]){bc++;if(al[y*w+x]<.5)tr++;}}
+  S.W=w;S.H=h;S.gray=gray;S.alpha=al;S.useAlpha=tr/bc>.4;
+  const t=otsu(gray);$('thr').value=S.useAlpha?128:t;DEF.thr=+$('thr').value;
+  run();
+}
+function otsu(g){const hist=new Array(256).fill(0);for(const v of g)hist[Math.max(0,Math.min(255,v|0))]++;
+  const n=g.length;let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,t=128;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>best){best=v;t=i;}}return Math.max(1,Math.min(254,t));}
+
+// ---------- Maske ----------
+function makeMask(){
+  const {W,H,gray,alpha}=S,thr=+$('thr').value,m=new Uint8Array(W*H);
+  if(S.useAlpha){for(let i=0;i<W*H;i++)m[i]=alpha[i]*255>=thr&&gray[i]<250?1:alpha[i]*255>=thr?1:0;}
+  else{
+    let light;
+    if($('autoInv').checked){let s=0,n=0;for(let x=0;x<W;x++){s+=gray[x]+gray[(H-1)*W+x];n+=2;}for(let y=0;y<H;y++){s+=gray[y*W]+gray[y*W+W-1];n+=2;}light=s/n>=thr;}
+    else light=true;
+    for(let i=0;i<W*H;i++)m[i]=light?(gray[i]<thr?1:0):(gray[i]>=thr?1:0);
+  }
+  if($('inv').checked)for(let i=0;i<W*H;i++)m[i]^=1;
+  const minA=Math.round((+$('crumb').value)**2*W*H/360000);
+  if(minA>0){clean(m,1,minA);clean(m,0,minA);}
+  return m;
+}
+// entfernt Flächen mit Wert v, die kleiner als minA sind (Löcher nur, wenn sie den Rand nicht berühren)
+function clean(m,v,minA){
+  const {W,H}=S,seen=new Uint8Array(W*H),st=new Int32Array(W*H);
+  for(let s=0;s<W*H;s++){if(m[s]!==v||seen[s])continue;
+    let top=0,cnt=0,edge=false;st[top++]=s;seen[s]=1;const comp=[];
+    while(top){const p=st[--top];comp.push(p);cnt++;const x=p%W,y=(p/W)|0;if(x==0||y==0||x==W-1||y==H-1)edge=true;
+      if(x>0&&!seen[p-1]&&m[p-1]===v){seen[p-1]=1;st[top++]=p-1;}
+      if(x<W-1&&!seen[p+1]&&m[p+1]===v){seen[p+1]=1;st[top++]=p+1;}
+      if(y>0&&!seen[p-W]&&m[p-W]===v){seen[p-W]=1;st[top++]=p-W;}
+      if(y<H-1&&!seen[p+W]&&m[p+W]===v){seen[p+W]=1;st[top++]=p+W;}}
+    if(cnt<minA&&!(v===0&&edge))for(const p of comp)m[p]=1-v;}
+}
+function blur(f,w,h,r){if(r<1)return f;const t=new Float32Array(w*h);
+  for(let pass=0;pass<2;pass++){
+    for(let y=0;y<h;y++){let a=0;for(let x=-r;x<=r;x++)a+=f[y*w+Math.max(0,Math.min(w-1,x))];
+      for(let x=0;x<w;x++){t[y*w+x]=a/(2*r+1);a+=f[y*w+Math.min(w-1,x+r+1)]-f[y*w+Math.max(0,x-r)];}}
+    for(let x=0;x<w;x++){let a=0;for(let y=-r;y<=r;y++)a+=t[Math.max(0,Math.min(h-1,y))*w+x];
+      for(let y=0;y<h;y++){f[y*w+x]=a/(2*r+1);a+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x];}}}
+  return f;}
+
+// ---------- Konturen (Marching Squares) ----------
+const SEG={1:[['L','B']],2:[['B','R']],3:[['L','R']],4:[['T','R']],6:[['T','B']],7:[['T','L']],8:[['L','T']],9:[['T','B']],11:[['T','R']],12:[['L','R']],13:[['R','B']],14:[['L','B']]};
+function contours(f,w,h,L){
+  const pt=new Map(),adj=new Map();
+  const key=(e,x,y)=>e==='T'?'h'+x+','+y:e==='B'?'h'+x+','+(y+1):e==='L'?'v'+x+','+y:'v'+(x+1)+','+y;
+  const pos=(e,x,y)=>{const v=(i,j)=>f[j*w+i];let a,b,t;
+    if(e==='T'){a=v(x,y);b=v(x+1,y);t=(L-a)/(b-a);return[x+t,y];}
+    if(e==='B'){a=v(x,y+1);b=v(x+1,y+1);t=(L-a)/(b-a);return[x+t,y+1];}
+    if(e==='L'){a=v(x,y);b=v(x,y+1);t=(L-a)/(b-a);return[x,y+t];}
+    a=v(x+1,y);b=v(x+1,y+1);t=(L-a)/(b-a);return[x+1,y+t];};
+  const link=(k1,k2)=>{(adj.get(k1)||adj.set(k1,[]).get(k1)).push(k2);(adj.get(k2)||adj.set(k2,[]).get(k2)).push(k1);};
+  for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+    const tl=f[y*w+x]>=L,tr=f[y*w+x+1]>=L,br=f[(y+1)*w+x+1]>=L,bl=f[(y+1)*w+x]>=L;
+    const c=tl*8+tr*4+br*2+bl;if(c===0||c===15)continue;
+    let segs=SEG[c];
+    if(c===5||c===10){const ctr=(f[y*w+x]+f[y*w+x+1]+f[(y+1)*w+x]+f[(y+1)*w+x+1])/4>=L;
+      segs=c===5?(ctr?[['T','L'],['B','R']]:[['T','R'],['L','B']]):(ctr?[['T','R'],['L','B']]:[['L','T'],['B','R']]);}
+    for(const[e1,e2]of segs){const k1=key(e1,x,y),k2=key(e2,x,y);
+      if(!pt.has(k1))pt.set(k1,pos(e1,x,y));if(!pt.has(k2))pt.set(k2,pos(e2,x,y));link(k1,k2);}}
+  const used=new Set(),loops=[];
+  for(const start of adj.keys()){if(used.has(start))continue;const loop=[];let prev=null,cur=start;
+    while(cur&&!used.has(cur)){used.add(cur);loop.push(pt.get(cur));const n=adj.get(cur);const nx=n[0]!==prev&&!used.has(n[0])?n[0]:(n[1]!==undefined&&!used.has(n[1])?n[1]:null);prev=cur;cur=nx;}
+    if(loop.length>2)loops.push(loop);}
+  return loops;}
+function dp(pts,eps){if(pts.length<3)return pts;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const st=[[0,pts.length-1]];
+  while(st.length){const[a,b]=st.pop();const[ax,ay]=pts[a],[bx,by]=pts[b];const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1;let mx=0,mi=-1;
+    for(let i=a+1;i<b;i++){const d=Math.abs(dy*pts[i][0]-dx*pts[i][1]+bx*ay-by*ax)/L;if(d>mx){mx=d;mi=i;}}
+    if(mx>eps){keep[mi]=1;st.push([a,mi],[mi,b]);}}
+  return pts.filter((_,i)=>keep[i]);}
+function simplifyLoop(l,eps){let far=0,fd=0;for(let i=1;i<l.length;i++){const d=(l[i][0]-l[0][0])**2+(l[i][1]-l[0][1])**2;if(d>fd){fd=d;far=i;}}
+  const a=dp(l.slice(0,far+1),eps),b=dp(l.slice(far).concat([l[0]]),eps);return a.slice(0,-1).concat(b.slice(0,-1));}
+function area(l){let s=0;for(let i=0;i<l.length;i++){const[a,b]=l[i],[c,d]=l[(i+1)%l.length];s+=a*d-c*b;}return Math.abs(s/2);}
+
+// ---------- Ablauf ----------
+let tmr=0;function run(){clearTimeout(tmr);tmr=setTimeout(go,40);}
+function go(){
+  if(!S.gray)return;labels();
+  const m=makeMask();S.mask=m;drawOrig();
+  const {W,H}=S,w=W+4,h=H+4,f=new Float32Array(w*h);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)f[(y+2)*w+x+2]=m[y*W+x];
+  blur(f,w,h,+$('smooth').value);
+  const L=Math.max(.15,Math.min(.85,.5-0.08*+$('bold').value));
+  const eps=+$('simp').value/10*Math.max(W,H)/640;
+  const raw=contours(f,w,h,L);const minA=Math.max(2,(Math.max(W,H)/640)**2*3);
+  S.loops=raw.map(l=>simplifyLoop(l,eps)).filter(l=>l.length>=3&&area(l)>minA);
+  build();}
+function build(){
+  const loops=S.loops;const el=$('chip');
+  if(!loops.length){S.svg='';el.innerHTML='';stats(0,0,0,0);say('Kein Motiv erkannt – Schwelle verschieben oder „Motiv umkehren“.','bad');return;}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const l of loops)for(const[x,y]of l){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+  const bw=x1-x0,bh=y1-y0,mm=20/Math.max(bw,bh),Wm=bw*mm,Hm=bh*mm;
+  let d='',n=0;for(const l of loops){n+=l.length;d+='M'+l.map(([x,y])=>((x-x0)*mm).toFixed(2)+','+((y-y0)*mm).toFixed(2)).join('L')+'Z';}
+  S.svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wm.toFixed(2)}mm" height="${Hm.toFixed(2)}mm" viewBox="0 0 ${Wm.toFixed(2)} ${Hm.toFixed(2)}"><path fill="#000000" fill-rule="evenodd" d="${d}"/></svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${Wm.toFixed(2)} ${Hm.toFixed(2)}" preserveAspectRatio="xMidYMid meet"><path fill="#000" fill-rule="evenodd" d="${d}"/></svg>`;
+  let parts=0;for(const l of loops)parts++;
+  stats(n,parts,Wm,Hm);say('','');}
+function sized(){const L=Math.max(5,Math.min(2000,+$('mmw').value||100));return S.svg.replace(/width="([\d.]+)mm" height="([\d.]+)mm"/,(m,w,h)=>{const k=L/Math.max(+w,+h);return `width="${(+w*k).toFixed(2)}mm" height="${(+h*k).toFixed(2)}mm"`;});}
+function gc(){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'svg-erstellt',title:'SVG erstellt',event:true});}catch{}}
+function stats(n,parts,w,h){
+  $('sPts').textContent=n?n.toLocaleString('de-DE'):'–';$('sParts').textContent=parts||'–';
+  $('sFit').textContent=n?(h>=w?'Hochformat':'Querformat'):'–';{const L=Math.max(5,+$('mmw').value||100),k=n?L/Math.max(w,h):0;$('sDim').textContent=n?`${(w*k).toFixed(0)} × ${(h*k).toFixed(0)} mm`:'Breite × Höhe';}
+  const lamp=$('lamp');let t='';
+  if(!n){lamp.style.background='var(--mute)';}
+  else if(n<1500){lamp.style.background='var(--ok)';t='schlank & schnell';}
+  else if(n<4000){lamp.style.background='var(--warn)';t='geht – etwas mehr vereinfachen';}
+  else{lamp.style.background='var(--bad)';t='sehr viele Punkte – stärker vereinfachen';}
+  $('sPtsTxt').textContent=t;$('mmInfo').textContent='';
+  $('dl').disabled=$('copy').disabled=!n;}
+function drawOrig(){
+  const c=$('orig'),{W,H}=S;c.width=W;c.height=H;const g=c.getContext('2d');
+  g.clearRect(0,0,W,H);g.drawImage(S.img,0,0,W,H);
+  if(S.showMask&&S.mask){const id=g.getImageData(0,0,W,H),d=id.data;for(let i=0;i<W*H;i++){if(S.mask[i]){d[i*4]=200;d[i*4+1]=164;d[i*4+2]=114;d[i*4+3]=255;}else{d[i*4]=35;d[i*4+1]=29;d[i*4+2]=43;d[i*4+3]=255;}}g.putImageData(id,0,0);}}
+function labels(){$('oThr').textContent=$('thr').value;$('oSmooth').textContent=$('smooth').value;$('oSimp').textContent=(+$('simp').value/10).toFixed(1);
+  $('oCrumb').textContent=$('crumb').value;const b=+$('bold').value;$('oBold').textContent=(b>0?'+':'')+b;}
+function say(t,kind){const m=$('msg');m.textContent=t;m.style.color=kind==='bad'?'var(--bad)':kind==='ok'?'var(--ok)':'var(--mute)';}
+
+// ---------- Ereignisse ----------
+for(const id of['thr','smooth','simp','crumb','bold'])$(id).addEventListener('input',run);
+for(const id of['inv','autoInv'])$(id).addEventListener('change',run);
+$('mmw').addEventListener('input',()=>{if(S.loops.length)build();});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f){$('sampleNote').hidden=true;loadBlob(f,f.name);}});
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type)){$('sampleNote').hidden=true;loadBlob(f,f.name);}});
+document.addEventListener('paste',e=>{for(const it of e.clipboardData?.items||[]){if(it.type.startsWith('image/')){$('sampleNote').hidden=true;loadBlob(it.getAsFile(),'eingefuegt');break;}}});
+$('showMask').addEventListener('click',()=>{S.showMask=!S.showMask;$('showMask').setAttribute('aria-pressed',S.showMask);$('showMask').textContent=S.showMask?'Original zeigen':'Erkannte Fläche zeigen';drawOrig();});
+$('reset').addEventListener('click',()=>{$('thr').value=DEF.thr??128;$('smooth').value=DEF.smooth;$('simp').value=DEF.simp;$('crumb').value=DEF.crumb;$('bold').value=DEF.bold;$('inv').checked=false;$('autoInv').checked=true;run();});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sized());gc();say('SVG-Code kopiert – in eine Textdatei mit Endung .svg einfügen.','ok');}catch{say('Kopieren hat nicht geklappt.','bad');}});
+$('dl').addEventListener('click',async()=>{
+  const fn=(($('name').value||'mein-motiv').trim().replace(/[\\/:*?"<>|]+/g,'')||'mein-motiv')+'.svg';
+  if(dlNs){try{await dlNs.save({filename:fn,data:sized()});gc();say('Gespeichert: '+fn,'ok');}
+    catch(err){const c=err&&err.code;say(c==='declined'?'Speichern abgebrochen.':c==='host_unavailable'?'Hier kann nicht gespeichert werden – im Browser öffnen oder „SVG-Code kopieren“.':'Speichern ging nicht – nutze „SVG-Code kopieren“.','bad');}
+    return;}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sized()],{type:'image/svg+xml'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();gc();say('Download gestartet: '+fn,'ok');}
+  catch{say('Download ging nicht – nutze „SVG-Code kopieren“.','bad');}});
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(ns=>{dlNs=ns;}).catch(()=>{});}
+
+// ---------- Beispiel ----------
+const SAMPLE='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="-1 -1 2 2"><rect x="-1" y="-1" width="2" height="2" fill="#fff"/><g fill="#111"><path d="M-.36 .3 L.36 .3 L.3 -.3 L.2 -.66 L-.2 -.66 L-.3 -.3 Z" transform="scale(1 -1)" stroke="#111" stroke-width=".12" stroke-linejoin="round"/><ellipse cx="-.52" cy="-.18" rx=".22" ry=".1" transform="rotate(20 -.52 -.18)"/><ellipse cx=".52" cy="-.18" rx=".22" ry=".1" transform="rotate(-20 .52 -.18)"/><path d="M-.3 -.3 Q-.85 -.3 -.82 -.82" fill="none" stroke="#111" stroke-width=".16" stroke-linecap="round"/><path d="M.3 -.3 Q.85 -.3 .82 -.82" fill="none" stroke="#111" stroke-width=".16" stroke-linecap="round"/></g><g fill="#fff"><circle cx="-.16" cy="-.05" r=".06"/><circle cx=".16" cy="-.05" r=".06"/><circle cx="-.1" cy=".5" r=".05"/><circle cx=".1" cy=".5" r=".05"/></g></svg>';
+loadBlob(new Blob([SAMPLE],{type:'image/svg+xml'}),'stierkopf');
+labels();
+}
+</script>
+<!-- Zähler (nur für Form2F sichtbar): GoatCounter, ohne Cookies -->
+<script data-goatcounter="https://form2f.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
